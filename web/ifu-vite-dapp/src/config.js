@@ -4,7 +4,7 @@ const IFU_CONFIG = {
     contractAddress: "0x6C201b0D19d98D54A3Be54EC94eeb728a1410e97",
     
     // ✅ 目标网络配置（修改这里来切换网络）
-    targetChainId: 11155111,  // 11155111 = Sepolia, 1 = Ethereum Mainnet, 97 = BSC Testnet
+    targetChainId: 1,  // 11155111 = Sepolia, 1 = Ethereum Mainnet, 97 = BSC Testnet
     
     // 合约 ABI
     contractABI: [
