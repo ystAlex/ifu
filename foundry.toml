@@ -1,0 +1,11 @@
+[profile.default]
+src = 'contracts'
+out = 'artifacts-out'
+libs = ['lib','node_modules']
+via_ir = true
+optimizer = true
+optimizer_runs = 200
+solc_version = "0.8.26"
+test = 'test/foundry'
+fork-url = 'https://rpc-amoy.polygon.technology'
+fork-block-number = 46706666

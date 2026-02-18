@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IFU - Immutable Fact Unit</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1e40af;
+            --success: #10b981;
+            --error: #ef4444;
+            --bg: #0f172a;
+            --surface: #1e293b;
+            --border: #334155;
+            --text: #f1f5f9;
+            --text-dim: #94a3b8;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 48px;
+            padding-top: 40px;
+        }
+
+        h1 {
+            font-size: 42px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 12px;
+            letter-spacing: -0.02em;
+        }
+
+        .subtitle {
+            color: var(--text-dim);
+            font-size: 16px;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 28px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 1px var(--primary);
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: var(--text);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px 24px;
+            font-size: 15px;
+            font-weight: 600;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: inherit;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+            box-shadow: 0 8px 16px rgba(37, 99, 235, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--surface);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover:not(:disabled) {
+            background: var(--border);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .input-group {
+            margin-bottom: 16px;
+        }
+
+        .input-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: var(--text-dim);
+        }
+
+        input[type="text"],
+        textarea {
+            width: 100%;
+            padding: 12px 16px;
+            font-size: 15px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text);
+            font-family: inherit;
+            transition: all 0.2s ease;
+        }
+
+        input[type="text"]:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .status {
+            text-align: center;
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            font-weight: 500;
+            display: none;
+        }
+
+        .status.show {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+
+        .status.connected {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid var(--success);
+            color: var(--success);
+        }
+
+        .status.disconnected {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid var(--error);
+            color: var(--error);
+        }
+
+        .info-box {
+            background: var(--bg);
+            border-radius: 8px;
+            padding: 16px;
+            margin-top: 16px;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            color: var(--text-dim);
+            font-size: 14px;
+        }
+
+        .info-value {
+            color: var(--text);
+            font-weight: 600;
+            font-size: 14px;
+            word-break: break-all;
+        }
+
+        .counter-display {
+            text-align: center;
+            padding: 32px;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(139, 92, 246, 0.1) 100%);
+            border-radius: 12px;
+            margin-top: 16px;
+        }
+
+        .counter-label {
+            color: var(--text-dim);
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .counter-value {
+            font-size: 48px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .gas-estimate {
+            font-size: 13px;
+            color: var(--text-dim);
+            margin-top: 12px;
+            text-align: center;
+        }
+
+        .loading {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 48px;
+            padding: 24px;
+            color: var(--text-dim);
+            font-size: 14px;
+        }
+
+        footer a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal.show {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 32px;
+            max-width: 500px;
+            width: 100%;
+            animation: scaleIn 0.3s ease;
+        }
+
+        .modal-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+
+        .modal-close {
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--text-dim);
+            cursor: pointer;
+            line-height: 1;
+            margin-top: -8px;
+        }
+
+        .modal-close:hover {
+            color: var(--text);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @media (max-width: 640px) {
+            h1 {
+                font-size: 32px;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            .counter-value {
+                font-size: 36px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>IFU</h1>
+            <p class="subtitle">Immutable Fact Unit - 不可变事实单元</p>
+        </header>
+
+        <!-- 连接状态 -->
+        <div id="status" class="status"></div>
+
+        <!-- 连接钱包 -->
+        <div class="card">
+            <h2 class="card-title">🔌 连接钱包 / Connect Wallet</h2>
+            <button id="connectBtn" class="btn btn-primary">
+                <span id="connectText">连接 MetaMask</span>
+            </button>
+            <div id="accountInfo" style="display: none;">
+                <div class="info-box">
+                    <div class="info-row">
+                        <span class="info-label">账户地址</span>
+                        <span class="info-value" id="accountAddress"></span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">网络</span>
+                        <span class="info-value" id="networkName"></span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">IFU 余额</span>
+                        <span class="info-value" id="ifuBalance">0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 写入功能 -->
+        <div class="card">
+            <h2 class="card-title">✍️ 写入数据 / Write Data</h2>
+            <div class="input-group">
+                <label class="input-label">数据内容（可选）/ Data (Optional)</label>
+                <textarea id="writeData" placeholder="输入任意数据，或留空..."></textarea>
+            </div>
+            <div class="gas-estimate" id="gasEstimate"></div>
+            <button id="writeBtn" class="btn btn-primary" disabled>
+                <span id="writeText">写入区块链</span>
+            </button>
+        </div>
+
+        <!-- 验证功能 -->
+        <div class="card">
+            <h2 class="card-title">🔍 验证记录 / Verify Record</h2>
+            <div class="input-group">
+                <label class="input-label">输入 IFUID</label>
+                <input type="text" id="ifuidInput" placeholder="例如: 1">
+            </div>
+            <button id="verifyBtn" class="btn btn-secondary" disabled>
+                查询记录
+            </button>
+            <div id="verifyResult" style="display: none;">
+                <div class="info-box" style="margin-top: 16px;">
+                    <div class="info-row">
+                        <span class="info-label">IFUID</span>
+                        <span class="info-value" id="resultIfuid"></span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">区块号</span>
+                        <span class="info-value" id="resultBlock"></span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">时间戳</span>
+                        <span class="info-value" id="resultTimestamp"></span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">奖励 (IFU)</span>
+                        <span class="info-value" id="resultReward"></span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">写入者</span>
+                        <span class="info-value" id="resultWriter"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 写入次数统计 -->
+        <div class="card">
+            <h2 class="card-title">📊 全局统计 / Global Stats</h2>
+            <div class="counter-display">
+                <div class="counter-label">总写入次数 / Total Writes</div>
+                <div class="counter-value" id="counterDisplay">-</div>
+            </div>
+            <button id="refreshCounterBtn" class="btn btn-secondary" style="margin-top: 16px;">
+                刷新统计
+            </button>
+        </div>
+
+        <footer>
+            <p>
+                <a href="https://etherscan.io/address/CONTRACT_ADDRESS_HERE" target="_blank">
+                    📝 查看合约 / View Contract
+                </a>
+            </p>
+            <p style="margin-top: 8px; font-size: 12px;">
+                Built with ❤️ for Ethereum
+            </p>
+        </footer>
+    </div>
+
+    <!-- 结果弹窗 -->
+    <div id="resultModal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal()">&times;</span>
+            <h2 class="modal-title" id="modalTitle">✅ 写入成功</h2>
+            <div class="info-box">
+                <div class="info-row">
+                    <span class="info-label">IFUID</span>
+                    <span class="info-value" id="modalIfuid"></span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">区块号</span>
+                    <span class="info-value" id="modalBlock"></span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">时间戳</span>
+                    <span class="info-value" id="modalTimestamp"></span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">交易哈希</span>
+                    <span class="info-value" id="modalTxHash"></span>
+                </div>
+            </div>
+            <button class="btn btn-primary" style="margin-top: 20px;" onclick="closeModal()">
+                关闭
+            </button>
+        </div>
+    </div>
+
+    <script src="/src/ethers.js"></script>
+    <script src="/src/config.js"></script>
+    <script src="/src/app.js"></script>
+</body>
+</html>

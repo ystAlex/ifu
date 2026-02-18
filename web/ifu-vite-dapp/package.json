@@ -1,0 +1,18 @@
+{
+    "name": "ifu-dapp",
+    "version": "1.0.0",
+    "description": "IFU - Immutable Fact Unit DApp",
+    "type": "module",
+    "scripts": {
+      "dev": "vite",
+      "build": "vite build",
+      "preview": "vite preview"
+    },
+    "dependencies": {
+      "ethers": "^6.10.0"
+    },
+    "devDependencies": {
+      "vite": "^5.0.11",
+      "typescript": "^5.3.3"
+    }
+  }

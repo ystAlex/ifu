@@ -1,0 +1,16 @@
+{
+  "network": "eth",
+  "chainId": 1,
+  "timestamp": 1771411709127,
+  "contractAddress": "0x6C201b0D19d98D54A3Be54EC94eeb728a1410e97",
+  "deploymentTx": "0xc564982ec13bd4065734d87eb93dd9b3d1db5bfc55199fe053bb8287672cbaed",
+  "deployer": "0x2Db5BF61A59fCf107ceE7A220e60ca96a798dc71",
+  "blockNumber": 24483222,
+  "contractInfo": {
+    "name": "Immutable Fact Unit",
+    "symbol": "IFU",
+    "decimals": 18,
+    "ifuPerBlock": "2.777777777777777777",
+    "initialBlock": "24483222"
+  }
+}

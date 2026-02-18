@@ -1,0 +1,29 @@
+# Foundry
+cache/
+out/
+broadcast/
+node_modules/
+artifacts/
+artifacts-out/
+node_modules/
+
+web/ifu-vite-dapp/node_modules
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Environment
+.env
+.env.local
+*.pdf
+*.txt
+*.docx
+
+typechain-types/
+
+# OS
+.DS_Store
+Thumbs.db
